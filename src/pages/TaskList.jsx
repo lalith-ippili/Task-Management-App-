@@ -1,22 +1,29 @@
 import { useState } from 'react';
 import Icon from '../components/Icon';
 import ConfirmDialog from '../components/ConfirmDialog';
+import Modal from '../components/Modal';
 import { useTasks } from '../context/TaskContext';
 import { CATEGORIES, DRAG_TYPE, FILTERS, getLabel, PRIORITIES, STATUSES } from '../data/config';
 import { describeDueDate, formatDate, getToday } from '../utils/date';
 import { filterTasks, isOverdue, sortTasks } from '../utils/tasks';
 import styles from './TaskList.module.css';
 
-function TaskCard({ task, onEdit, onRequestStatusChange, onRequestDelete }) {
+function TaskCard({ task, onEdit, onView, onRequestStatusChange, onRequestDelete }) {
   const { title, notes, dueDate, priority, category, tags, status } = task;
   const today = getToday();
   const isDone = status === 'done';
+
+  const handleCardClick = (event) => {
+    if (event.target.closest('button, input, label, select')) return;
+    onView(task);
+  };
 
   return (
     <li
       className={styles.card}
       draggable
       onDragStart={(event) => event.dataTransfer.setData(DRAG_TYPE, task.id)}
+      onClick={handleCardClick}
     >
       <div className={styles.top}>
         {/* The colours for each value are set in index.css. */}
@@ -51,7 +58,7 @@ function TaskCard({ task, onEdit, onRequestStatusChange, onRequestDelete }) {
         </label>
         <div>
           <h3 data-done={isDone}>{title}</h3>
-          {notes && <p>{notes}</p>}
+          {notes && <p className={styles.notes}>{notes}</p>}
           {tags.length > 0 && <p className={styles.tags}>{tags.map((tag) => `#${tag}`).join('  ')}</p>}
         </div>
       </div>
@@ -80,7 +87,7 @@ function TaskCard({ task, onEdit, onRequestStatusChange, onRequestDelete }) {
   );
 }
 
-function Column({ status, tasks, allTasks, onEdit, onRequestStatusChange, onRequestDelete }) {
+function Column({ status, tasks, allTasks, onEdit, onView, onRequestStatusChange, onRequestDelete }) {
   const [isDragOver, setIsDragOver] = useState(false);
   const isDone = status.value === 'done';
 
@@ -136,6 +143,7 @@ function Column({ status, tasks, allTasks, onEdit, onRequestStatusChange, onRequ
               key={task.id}
               task={task}
               onEdit={onEdit}
+              onView={onView}
               onRequestStatusChange={onRequestStatusChange}
               onRequestDelete={onRequestDelete}
             />
@@ -151,6 +159,8 @@ function Column({ status, tasks, allTasks, onEdit, onRequestStatusChange, onRequ
 export default function TaskList({ onEdit }) {
   const { tasks, view, isSaved, isDamaged, moveTask, deleteTasks, resetView, loadSamples } = useTasks();
   const [pendingConfirmation, setPendingConfirmation] = useState(null);
+  const [taskToView, setTaskToView] = useState(null);
+  const today = getToday();
 
   const requestStatusChange = (task, status) => {
     if (task.status === status) return;
@@ -226,11 +236,78 @@ export default function TaskList({ onEdit }) {
             tasks={column.tasks}
             allTasks={tasks}
             onEdit={onEdit}
+            onView={setTaskToView}
             onRequestStatusChange={requestStatusChange}
             onRequestDelete={requestDelete}
           />
         ))}
       </div>
+
+      {taskToView && (
+        <Modal labelledBy="view-task-title" onClose={() => setTaskToView(null)}>
+          <div className={styles.viewModal}>
+            <div className={styles.viewTop}>
+              <span className={styles.category} data-category={taskToView.category}>
+                {getLabel(CATEGORIES, taskToView.category)}
+              </span>
+              <span className={styles.priority} data-priority={taskToView.priority}>
+                {getLabel(PRIORITIES, taskToView.priority)}
+              </span>
+              <span className={styles.viewStatus} data-status={taskToView.status}>
+                {getLabel(STATUSES, taskToView.status)}
+              </span>
+              <button
+                type="button"
+                className="button button-text"
+                aria-label="Close"
+                onClick={() => setTaskToView(null)}
+              >
+                <Icon name="close" />
+              </button>
+            </div>
+
+            <h2 id="view-task-title" className={styles.viewTitle} data-done={taskToView.status === 'done'}>
+              {taskToView.title}
+            </h2>
+
+            {taskToView.notes ? (
+              <div className={styles.viewNotes}>{taskToView.notes}</div>
+            ) : (
+              <p className={styles.viewEmptyNotes}>No description added.</p>
+            )}
+
+            {taskToView.tags.length > 0 && (
+              <p className={styles.tags}>{taskToView.tags.map((tag) => `#${tag}`).join('  ')}</p>
+            )}
+
+            <div className={styles.viewFooter}>
+              {taskToView.dueDate && (
+                <time dateTime={taskToView.dueDate} data-overdue={isOverdue(taskToView, today)}>
+                  <Icon name="calendar" size={16} />
+                  {taskToView.status === 'done'
+                    ? formatDate(taskToView.dueDate, { day: 'numeric', month: 'short' })
+                    : describeDueDate(taskToView.dueDate, today)}
+                </time>
+              )}
+              <div className={styles.viewActions}>
+                <button type="button" className="button" onClick={() => setTaskToView(null)}>
+                  Close
+                </button>
+                <button
+                  type="button"
+                  className="button button-primary"
+                  onClick={() => {
+                    onEdit(taskToView);
+                    setTaskToView(null);
+                  }}
+                >
+                  <Icon name="edit" size={16} /> Edit
+                </button>
+              </div>
+            </div>
+          </div>
+        </Modal>
+      )}
 
       {pendingConfirmation && (
         <ConfirmDialog
