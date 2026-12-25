@@ -1,0 +1,19 @@
+/* On large screens the sidebar sits beside the page, on small ones above it. */
+.layout {
+  min-height: 100dvh;
+}
+
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 1.25rem;
+  padding: 1.25rem var(--gutter) 6rem;
+}
+
+@media (min-width: 64rem) {
+  .layout {
+    display: grid;
+    grid-template-columns: 15.5rem minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,29 @@
+.modal {
+  width: min(34rem, 100% - 2rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-large);
+  background: var(--card);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.modal::backdrop {
+  background: rgb(15 12 40 / 60%);
+}
+
+.modal[role='alertdialog'] {
+  width: min(25rem, 100% - 2rem);
+}
+
+/* On phones the form fills the width and sits at the bottom, in reach of the thumb. */
+@media (max-width: 40rem) {
+  .modal:not([role='alertdialog']) {
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 0;
+    border-radius: var(--radius-large) var(--radius-large) 0 0;
+  }
+}

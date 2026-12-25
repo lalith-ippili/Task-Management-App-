@@ -1,0 +1,210 @@
+/* Colours and sizes for the whole app, then the styles every page part shares. */
+
+:root {
+  color-scheme: light;
+
+  --page: #f6f6fc;
+  --sidebar: #ffffff;
+  --card: #ffffff;
+  --soft: #ececf7;
+  --line: #dfdff0;
+  --control-line: #8785a6;
+  --text: #1d1a3a;
+  --muted: #5d5a7c;
+
+  --brand: #5546d6;
+  --brand-hover: #4436b8;
+  --on-brand: #ffffff;
+  --brand-soft: #e9e6ff;
+  --brand-text: #4436b8;
+  --focus: #5546d6;
+  --danger: #c02638;
+  --danger-soft: #ffe5e8;
+
+  /* The board: violet to do, amber in progress, green done. */
+  --todo: #5546d6;
+  --todo-column: var(--todo-soft);
+  --todo-soft: #e9e7fd;
+  --todo-text: #4436b8;
+  --on-todo: #ffffff;
+  --progress: #ffb224;
+  --progress-column: var(--progress-soft);
+  --progress-soft: #fff0d0;
+  --progress-text: #7a4b00;
+  --on-progress: #2e1d00;
+  --done: #157f4e;
+  --done-column: var(--done-soft);
+  --done-soft: #dbf4e6;
+  --done-text: #0f6a40;
+  --on-done: #ffffff;
+
+  --shadow: 0 12px 32px rgb(24 20 70 / 22%);
+
+  --gutter: clamp(1rem, 3vw, 2rem);
+  --control: 2.75rem;
+  --radius: 0.75rem;
+  --radius-large: 1rem;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Neutral greys in clear steps: page, column, card. Colour is kept for meaning. */
+  --page: #0e1015;
+  --sidebar: #171a22;
+  --card: #232733;
+  --soft: #2f3442;
+  --line: #333949;
+  --control-line: #747c93;
+  --text: #f1f3f9;
+  --muted: #aab1c4;
+
+  --brand: #6d5ff0;
+  --brand-hover: #5d4fe0;
+  --brand-soft: #2d2a55;
+  --brand-text: #c5beff;
+  --focus: #c5beff;
+  --danger: #ff97a3;
+  --danger-soft: #47222b;
+
+  --todo-column: #171a22;
+  --todo: #8f83ff;
+  --todo-soft: #2d2a55;
+  --todo-text: #c5beff;
+  --on-todo: #120d3a;
+  --progress-column: #171a22;
+  --progress-soft: #40331a;
+  --progress-text: #ffd078;
+  --done-column: #171a22;
+  --done: #3fcf8e;
+  --done-soft: #173a2b;
+  --done-text: #86e6b8;
+  --on-done: #05250f;
+
+  --shadow: 0 16px 40px rgb(0 0 0 / 60%);
+}
+
+/* One entry per value in config.js. */
+[data-status='todo'] { --status: var(--todo); --status-column: var(--todo-column); --status-text: var(--todo-text); --on-status: var(--on-todo); }
+[data-status='progress'] { --status: var(--progress); --status-column: var(--progress-column); --status-text: var(--progress-text); --on-status: var(--on-progress); }
+[data-status='done'] { --status: var(--done); --status-column: var(--done-column); --status-text: var(--done-text); --on-status: var(--on-done); }
+
+[data-priority='high'] { --priority: #e5394e; }
+[data-priority='medium'] { --priority: #f0a30a; }
+[data-priority='low'] { --priority: #8f8cb5; }
+
+[data-category='work'] { --category: #1f4fa3; --category-soft: #e1ebfd; }
+[data-category='personal'] { --category: #96286b; --category-soft: #fbe3f1; }
+[data-category='home'] { --category: #8a4408; --category-soft: #fdead6; }
+[data-category='health'] { --category: #11663f; --category-soft: #daf3e5; }
+[data-category='finance'] { --category: #5b3a9e; --category-soft: #ece5fb; }
+
+[data-theme='dark'] [data-category='work'] { --category: #a9c8ff; --category-soft: #1d3560; }
+[data-theme='dark'] [data-category='personal'] { --category: #ffb3dc; --category-soft: #54203f; }
+[data-theme='dark'] [data-category='home'] { --category: #ffc794; --category-soft: #54300f; }
+[data-theme='dark'] [data-category='health'] { --category: #92e5b8; --category-soft: #174730; }
+[data-theme='dark'] [data-category='finance'] { --category: #cfb8ff; --category-soft: #3c2a66; }
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font: 400 1rem/1.5 'Figtree Variable', system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+h1, h2, h3, p, ul {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+input, select, textarea {
+  width: 100%;
+  min-height: var(--control);
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius);
+  background-color: var(--card);
+}
+
+select {
+  padding-right: 2.25rem;
+  background: var(--card) no-repeat right 0.75rem center / 0.875rem
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238785a6' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 5 6 6 6-6'/%3E%3C/svg%3E");
+  text-overflow: ellipsis;
+  appearance: none;
+}
+
+input[aria-invalid='true'], textarea[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--control);
+  padding: 0 1rem;
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius);
+  background: var(--card);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.button:hover {
+  background: var(--soft);
+}
+
+.button-primary {
+  border-color: transparent;
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.button-primary:hover {
+  background: var(--brand-hover);
+}
+
+.button-text {
+  padding: 0 0.5rem;
+  border-color: transparent;
+  background: none;
+}
+
+.error {
+  color: var(--danger);
+  font-size: 0.875rem;
+  font-weight: 600;
+}

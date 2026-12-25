@@ -1,0 +1,258 @@
+.home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+  align-items: start;
+  width: 100%;
+}
+
+@media (max-width: 17rem) {
+  .board {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  padding: 2rem 1rem;
+  border: 2px dashed var(--line);
+  border-radius: var(--radius-large);
+  text-align: center;
+}
+
+.empty p {
+  margin-bottom: 0.5rem;
+  color: var(--muted);
+}
+
+.notice {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.column {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border-top: 4px solid var(--status);
+  border-radius: var(--radius-large);
+  background: var(--status-column);
+}
+
+.column[data-drag-over='true'] {
+  outline: 3px solid var(--status);
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--control);
+}
+
+.heading h2 {
+  flex: none;
+  padding: 0.25rem 0.75rem;
+  border-radius: 2rem;
+  background: var(--status);
+  color: var(--on-status);
+  font-size: 1rem;
+}
+
+.heading span {
+  color: var(--status-text);
+  font-weight: 700;
+}
+
+.heading button {
+  margin-left: auto;
+  color: var(--status-text);
+  font-size: 0.875rem;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.625rem;
+}
+
+.columnEmpty {
+  padding: 1rem;
+  color: var(--status-text);
+  text-align: center;
+}
+
+.card {
+  display: grid;
+  gap: 0.375rem;
+  padding: 0.5rem 0.75rem 0.75rem;
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: 0 1px 3px rgb(24 20 70 / 12%);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.category {
+  flex: none;
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.375rem;
+  background: var(--category-soft);
+  color: var(--category);
+}
+
+.priority {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-right: auto;
+  color: var(--muted);
+}
+
+.priority::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--priority);
+}
+
+.top button {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.5rem;
+  margin-right: -0.5rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--muted);
+}
+
+.top button:hover {
+  background: var(--soft);
+  color: var(--text);
+}
+
+.body {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.625rem;
+}
+
+.body h3 {
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.body h3[data-done='true'] {
+  color: var(--muted);
+  font-weight: 500;
+  text-decoration: line-through;
+}
+
+.body p {
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.body .tags {
+  color: var(--brand-text);
+  font-size: 0.875rem;
+  white-space: pre-wrap;
+}
+
+.check {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-self: start;
+  cursor: pointer;
+}
+
+/* Grows the touch area without moving the text. */
+.check::before {
+  content: '';
+  position: absolute;
+  inset: -0.625rem;
+}
+
+.check input {
+  width: 1.375rem;
+  height: 1.375rem;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border: 2px solid var(--control-line);
+  border-radius: 0.375rem;
+  appearance: none;
+  cursor: pointer;
+}
+
+.check input:checked {
+  border-color: var(--done);
+  background: var(--done);
+}
+
+.check svg {
+  position: absolute;
+  color: var(--on-done);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.check input:checked + svg {
+  opacity: 1;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 0.5rem;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.footer time {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--muted);
+}
+
+.footer time[data-overdue='true'] {
+  color: var(--danger);
+}
+
+.footer select {
+  width: auto;
+  min-height: 2.25rem;
+  margin-left: auto;
+  padding-block: 0.25rem;
+  border-color: var(--line);
+}
+

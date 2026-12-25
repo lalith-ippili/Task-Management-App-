@@ -1,0 +1,10 @@
+[
+  {"title": "Send the Q1 budget to finance for review", "notes": "Include the revised travel numbers and the hiring plan.", "priority": "high", "category": "work", "tags": ["budget", "review"], "dueInDays": -1, "createdDaysAgo": 6, "status": "todo"},
+  {"title": "Pay the electricity bill", "notes": "", "priority": "high", "category": "finance", "tags": ["bills"], "dueInDays": 0, "createdDaysAgo": 4, "status": "todo"},
+  {"title": "Prepare slides for the sprint demo", "notes": "Cover the new checkout flow, known issues and what comes next.", "priority": "medium", "category": "work", "tags": ["demo", "sprint"], "dueInDays": 1, "createdDaysAgo": 3, "status": "progress"},
+  {"title": "Book a dental check-up", "notes": "Ask for a morning slot.", "priority": "medium", "category": "health", "tags": [], "dueInDays": 4, "createdDaysAgo": 5, "status": "todo"},
+  {"title": "Fix the dripping kitchen tap", "notes": "Needs a 12 mm washer from the hardware store.", "priority": "low", "category": "home", "tags": ["repairs"], "dueInDays": 9, "createdDaysAgo": 2, "status": "progress"},
+  {"title": "Pick a birthday gift for Meera", "notes": "", "priority": "low", "category": "personal", "tags": ["family", "shopping"], "dueInDays": null, "createdDaysAgo": 1, "status": "todo"},
+  {"title": "Renew the gym membership", "notes": "", "priority": "medium", "category": "health", "tags": [], "dueInDays": -2, "createdDaysAgo": 8, "status": "done"},
+  {"title": "Reply to the client about the contract dates", "notes": "", "priority": "high", "category": "work", "tags": ["client"], "dueInDays": -1, "createdDaysAgo": 7, "status": "done"}
+]

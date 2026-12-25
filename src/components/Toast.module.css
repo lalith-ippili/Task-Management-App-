@@ -1,0 +1,42 @@
+.region {
+  position: fixed;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: center;
+  padding: 1rem;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 30rem;
+  padding: 0.25rem 0.25rem 0.25rem 1rem;
+  border-radius: var(--radius);
+  background: var(--text);
+  color: var(--page);
+  box-shadow: var(--shadow);
+  pointer-events: auto;
+}
+
+.toast span {
+  max-height: 3rem;
+  overflow: hidden;
+}
+
+.toast button {
+  flex: none;
+  min-height: var(--control);
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: none;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.toast button:focus-visible {
+  outline-color: currentColor;
+  outline-offset: -4px;
+}
